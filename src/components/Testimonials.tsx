@@ -74,6 +74,42 @@ const testimonials: Testimonial[] = [
     title: 'Management in Logistik',
     rating: 5,
   },
+  {
+    quote: 'Seit einigen Wochen begleitet mich dieser Duft im Alltag und hat meine bisherigen Parfums nahezu vollständig ersetzt. Besonders überzeugt mich die perfekte Balance zwischen Präsenz und Zurückhaltung. Der Duft ist deutlich wahrnehmbar, ohne jemals aufdringlich zu wirken oder in der Nase zu stechen. Der Gesamteindruck ist edel, maskulin und äußerst harmonisch. Auch die Haltbarkeit über den gesamten Tag hinweg ist hervorragend und ich habe bereits mehrfach positives Feedback aus meinem Umfeld erhalten. Insgesamt ein Duft, zu dem ich immer wieder gerne zurückkehre.',
+    author: 'Egemen U.',
+    title: 'Meine Erfahrung mit Poligamia',
+    rating: 5,
+  },
+  {
+    quote: 'Ich durfte das Parfüm von Poligamia testen und muss ehrlich sagen, schon die Verpackung macht einen außergewöhnlich hochwertigen Eindruck. Die Box ist edel verarbeitet und jedes Detail wirkt durchdacht. Besonders die goldene Karte verleiht dem gesamten Unboxing-Erlebnis eine exklusive Note. Der Duft selbst hat mich wirklich überrascht. Er ist komplex, aber dennoch angenehm zu tragen und besitzt einen ganz eigenen Charakter, ohne dabei aufdringlich zu sein. Ich freue mich schon jetzt auf das nächste Parfum von Poligamia.',
+    author: 'Raua O.',
+    title: 'Ein Duft, der von Anfang bis Ende überzeugt',
+    rating: 5,
+  },
+  {
+    quote: 'Ich habe lange nach einem Parfum gesucht, das genau meinen Geschmack trifft und dieses hat es geschafft. Für mich vereint es die schönsten Eigenschaften meiner Lieblingsdüfte und schafft dadurch eine perfekte Balance. Besonders beeindruckt hat mich auch das Design. Die Verpackung ist elegant, seriös und vermittelt bereits beim ersten Blick einen exklusiven Eindruck. Auch der Flakon unterstreicht die hohe Qualität und den luxuriösen Charakter des Parfums. Insgesamt ein rundum gelungenes Gesamtpaket, das ich mit bestem Gewissen weiterempfehlen kann.',
+    author: 'Suheil M.',
+    title: 'Perfekte Balance und zeitloses Design',
+    rating: 5,
+  },
+  {
+    quote: 'Als jemand, der seit Jahren eine große Leidenschaft für hochwertige Parfums hat und sehr wählerisch ist, begeistert mich nur selten ein Duft auf Anhieb. Dieser hat es geschafft. Schon das Unboxing vermittelt ein echtes Luxusgefühl: die hochwertige Verpackung, die personalisierte Goldkarte mit eingraviertem Duftnamen und der hervorragend verarbeitete Flakon. Der Duft spielt qualitativ ganz klar in der Liga hochwertiger Nischenparfums, wirkt elegant, modern und charakterstark und hinterlässt einen bleibenden Eindruck, ohne jemals aufdringlich zu wirken. Für mich kann Poligamia problemlos mit deutlich teureren Nischenmarken mithalten. Eine klare Empfehlung.',
+    author: 'Emrullah Görsoy',
+    title: 'Premium bis ins kleinste Detail',
+    rating: 5,
+  },
+  {
+    quote: 'Die Verpackung ist schon auf den ersten Blick ein absoluter Eyecatcher. Besonders überrascht hat mich die kleine goldene Karte, dadurch fühlt man sich sofort wertgeschätzt. Auch der Flakon überzeugt auf ganzer Linie, vor allem der schwere, goldene Deckel vermittelt sofort das Gefühl, ein echtes Premiumprodukt in den Händen zu halten. Und dann der Duft: angenehm süß, aber niemals zu süß, wodurch seine elegante und seriöse Ausstrahlung vollständig erhalten bleibt. Nicht zu würzig, nicht zu süß, sondern genau die perfekte goldene Mitte. Die Maskulinität wurde perfekt getroffen.',
+    author: 'Egzon R.',
+    title: 'Liebe zum Detail auf höchstem Niveau',
+    rating: 5,
+  },
+  {
+    quote: 'Wer geschäftlich viel unterwegs ist, braucht einen Duft, der in jeder Situation überzeugt. Poligamia schafft den Spagat zwischen fruchtig-süßen Noten, angenehmer Frische und einer maskulinen, holzigen Basis perfekt. Dadurch wirkt der Duft sowohl elegant als auch vielseitig. Ich bin mehr als zufrieden und trage ihn mittlerweile nahezu täglich, weltweit. Eine klare Kaufempfehlung.',
+    author: 'Kadir K.',
+    title: 'Der perfekte Begleiter für den Geschäftsalltag',
+    rating: 5,
+  },
 ];
 
 // Single row for the floating effect
