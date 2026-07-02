@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -130,6 +130,103 @@ function StarRating({ rating }: { rating: number }) {
   );
 }
 
+function TestimonialCard({
+  testimonial,
+  moreLabel,
+  lessLabel,
+}: {
+  testimonial: Testimonial;
+  moreLabel: string;
+  lessLabel: string;
+}) {
+  const [expanded, setExpanded] = useState(false);
+  const [overflowing, setOverflowing] = useState(false);
+  const quoteRef = useRef<HTMLQuoteElement>(null);
+
+  // Show the toggle + fade only when the quote is actually longer than the
+  // clamped height. Recomputed on resize since card width changes per breakpoint.
+  useEffect(() => {
+    const el = quoteRef.current;
+    if (!el) return;
+
+    const measure = () => {
+      // Only meaningful while collapsed (max-height clamp active).
+      if (el.style.maxHeight && el.style.maxHeight !== '') return;
+      setOverflowing(el.scrollHeight > el.clientHeight + 1);
+    };
+
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [testimonial.quote]);
+
+  const toggle = () => {
+    const el = quoteRef.current;
+    if (!el) return;
+
+    if (expanded) {
+      // Collapse: pin to the current (full) height, then transition down to the clamp.
+      el.style.maxHeight = `${el.scrollHeight}px`;
+      // Force reflow so the browser registers the starting height before the change.
+      void el.offsetHeight;
+      el.style.maxHeight = '';
+      setExpanded(false);
+    } else {
+      // Expand: transition from the clamp up to the full content height.
+      el.style.maxHeight = `${el.scrollHeight}px`;
+      setExpanded(true);
+    }
+  };
+
+  const handleTransitionEnd = (e: React.TransitionEvent) => {
+    if (e.propertyName !== 'max-height') return;
+    // Once fully expanded, release the cap so re-flows (resize) aren't clipped.
+    if (expanded && quoteRef.current) {
+      quoteRef.current.style.maxHeight = 'none';
+    }
+  };
+
+  return (
+    <div className={styles.card}>
+      <StarRating rating={testimonial.rating} />
+      <div className={styles.quoteWrap}>
+        <blockquote
+          ref={quoteRef}
+          className={styles.quote}
+          data-expanded={expanded}
+          onTransitionEnd={handleTransitionEnd}
+        >
+          "{testimonial.quote}"
+        </blockquote>
+        {overflowing && (
+          <span
+            className={`${styles.fade} ${expanded ? styles.fadeHidden : ''}`}
+            aria-hidden="true"
+          />
+        )}
+      </div>
+      <div className={styles.readMoreSlot}>
+        {overflowing && (
+          <button
+            type="button"
+            className={styles.readMore}
+            onClick={toggle}
+            aria-expanded={expanded}
+          >
+            {expanded ? lessLabel : moreLabel}
+          </button>
+        )}
+      </div>
+      <div className={styles.author}>
+        <div className={styles.authorInfo}>
+          <span className={styles.authorName}>{testimonial.author}</span>
+          <span className={styles.authorTitle}>{testimonial.title}</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function Testimonials() {
   const { t, language } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
@@ -138,6 +235,12 @@ export default function Testimonials() {
   const titleText = {
     de: { prefix: 'Was', highlight: 'Auserwählte', suffix: 'sagen' },
     en: { prefix: 'What the', highlight: 'Chosen', suffix: 'say' },
+  };
+
+  // Localized "Read more" / "Read less" labels
+  const readLabels = {
+    de: { more: 'Mehr lesen', less: 'Weniger anzeigen' },
+    en: { more: 'Read more', less: 'Show less' },
   };
 
   useEffect(() => {
@@ -178,18 +281,12 @@ export default function Testimonials() {
         <div className={styles.row}>
           <div className={styles.rowTrack} data-direction="left">
             {[...row1, ...row1].map((testimonial, index) => (
-              <div key={index} className={styles.card}>
-                <StarRating rating={testimonial.rating} />
-                <blockquote className={styles.quote}>
-                  "{testimonial.quote}"
-                </blockquote>
-                <div className={styles.author}>
-                  <div className={styles.authorInfo}>
-                    <span className={styles.authorName}>{testimonial.author}</span>
-                    <span className={styles.authorTitle}>{testimonial.title}</span>
-                  </div>
-                </div>
-              </div>
+              <TestimonialCard
+                key={index}
+                testimonial={testimonial}
+                moreLabel={readLabels[language].more}
+                lessLabel={readLabels[language].less}
+              />
             ))}
           </div>
         </div>
