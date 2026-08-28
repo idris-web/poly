@@ -60,43 +60,39 @@
   margin-bottom: 3rem;
 }
 
-/* Coming Soon Badge */
-.comingSoonBadge {
+/* Reserve Button */
+.reserveButton {
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
-  padding: 1rem 2rem;
-  background: rgba(139, 115, 85, 0.1);
-  border: 1px solid rgba(139, 115, 85, 0.3);
+  padding: 1.1rem 2.5rem;
+  background: #1a1a1a;
+  border: 2px solid #1a1a1a;
   border-radius: 50px;
   font-family: var(--font-display);
-  font-size: 0.85rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #b29982;
+  color: #fff;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.4s ease;
   margin-bottom: 2.5rem;
 }
 
-.pulsingDot {
-  width: 8px;
-  height: 8px;
-  background: #b29982;
-  border-radius: 50%;
-  animation: pulse 2s ease-in-out infinite;
+.reserveButton:hover {
+  background: transparent;
+  color: #1a1a1a;
 }
 
-@keyframes pulse {
-  0%, 100% {
-    opacity: 1;
-    transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(139, 115, 85, 0.4);
-  }
-  50% {
-    opacity: 0.7;
-    transform: scale(1.2);
-    box-shadow: 0 0 0 10px rgba(139, 115, 85, 0);
-  }
+.reserveArrow {
+  display: inline-block;
+  transition: transform 0.4s ease;
+}
+
+.reserveButton:hover .reserveArrow {
+  transform: translateX(4px);
 }
 
 .teaserHint {
@@ -118,8 +114,8 @@
     padding: 2rem 1rem;
   }
 
-  .comingSoonBadge {
-    padding: 0.8rem 1.5rem;
+  .reserveButton {
+    padding: 0.95rem 1.75rem;
     font-size: 0.75rem;
   }
 }

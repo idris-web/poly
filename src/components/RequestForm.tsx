@@ -6,6 +6,8 @@ import styles from './RequestForm.module.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const RESERVE_URL = 'https://reserve.poligamia.eu';
+
 export default function RequestForm() {
   const { language } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
@@ -37,20 +39,20 @@ export default function RequestForm() {
 
   const teaserText = {
     de: {
-      overline: 'Bald verfügbar',
+      overline: 'Nur mit Einladung',
       title: 'Der Zugang wird gewährt.',
       titleHighlight: 'Nicht gesucht.',
-      subtitle: 'EXORDIUM wählt seine Träger.',
-      comingSoon: 'Informationen folgen',
-      hint: 'Wer bereit ist, wird es erfahren.',
+      subtitle: 'EXORDIUM wählt seine Träger. Reserviert wird ausschließlich mit Einladung.',
+      cta: 'Einladung einlösen',
+      hint: 'Ohne Einladung kein Kauf.',
     },
     en: {
-      overline: 'Coming Soon',
+      overline: 'By Invitation Only',
       title: 'Access will be granted.',
       titleHighlight: 'Not sought.',
-      subtitle: 'EXORDIUM chooses its wearers.',
-      comingSoon: 'Information to follow',
-      hint: 'Those who are ready will know.',
+      subtitle: 'EXORDIUM chooses its wearers. Reservations by invitation only.',
+      cta: 'Redeem invitation',
+      hint: 'No invitation, no purchase.',
     },
   };
 
@@ -71,10 +73,13 @@ export default function RequestForm() {
             {teaserText[language].subtitle}
           </p>
 
-          <div className={`${styles.comingSoonBadge} teaser-element`}>
-            <span className={styles.pulsingDot} />
-            {teaserText[language].comingSoon}
-          </div>
+          <a
+            href={RESERVE_URL}
+            className={`${styles.reserveButton} teaser-element`}
+          >
+            {teaserText[language].cta}
+            <span className={styles.reserveArrow} aria-hidden="true">&rarr;</span>
+          </a>
 
           <p className={`${styles.teaserHint} teaser-element`}>
             {teaserText[language].hint}
