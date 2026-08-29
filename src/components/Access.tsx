@@ -66,8 +66,8 @@ export default function Access() {
     de: [
       {
         number: '01',
-        title: 'Kein Handel',
-        description: 'Kein Online-Shop. Keine Läden. Zugang nur auf Einladung. Release ausschließlich auf ausgewählten Events mit limitierter Verfügbarkeit.',
+        title: 'Limitierter Handel',
+        description: 'Online Shop nur mit Zugangsschlüssel. Exklusive Partner-Läden.',
       },
       {
         number: '02',
@@ -83,8 +83,8 @@ export default function Access() {
     en: [
       {
         number: '01',
-        title: 'No Retail',
-        description: 'No online shop. No stores. Access by invitation only. Release exclusively at selected events with limited availability.',
+        title: 'Limited Retail',
+        description: 'Online shop by access key only. Exclusive partner stores.',
       },
       {
         number: '02',
