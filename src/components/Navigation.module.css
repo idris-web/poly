@@ -10,10 +10,6 @@
 }
 
 /* Initial state - light background (hero) */
-.nav:not(.scrolled) .logo {
-  border-color: rgba(30, 30, 30, 0.3);
-}
-
 .nav:not(.scrolled) .logoIcon {
   filter: brightness(0) saturate(100%);
 }
@@ -26,31 +22,19 @@
   color: var(--carbon);
 }
 
-.nav:not(.scrolled) .cta {
-  border-color: rgba(30, 30, 30, 0.3);
-  color: var(--carbon);
-}
-
-.nav:not(.scrolled) .cta:hover {
-  border-color: var(--carbon);
-  background: var(--carbon);
-  color: white;
-}
-
-.nav:not(.scrolled) .hamburger {
-  border-color: rgba(30, 30, 30, 0.3);
-}
-
 .nav:not(.scrolled) .hamburgerLine {
   background: var(--carbon);
 }
 
 .nav.scrolled {
   padding: 0.875rem 2rem;
-  background: rgba(18, 18, 18, 0.85);
-  backdrop-filter: blur(30px);
-  -webkit-backdrop-filter: blur(30px);
-  border-bottom: 1px solid rgba(178, 153, 130, 0.08);
+  background: rgba(8, 8, 8, 0.78);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 /* Hide navigation completely when in hero section */
@@ -80,17 +64,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
-  border: 1px solid rgba(178, 153, 130, 0.25);
-  border-radius: 10px;
-  transition: all 0.4s var(--ease-luxury);
-  background: rgba(178, 153, 130, 0.03);
+  transition: opacity 0.4s var(--ease-luxury);
 }
 
 .logo:hover {
-  border-color: rgba(178, 153, 130, 0.5);
-  background: rgba(178, 153, 130, 0.08);
+  opacity: 0.7;
 }
 
 .logoText {
@@ -102,9 +80,8 @@
 }
 
 .logoIcon {
-  width: 24px;
+  width: 54px;
   height: auto;
-  opacity: 0.85;
 }
 
 /* Links */
@@ -186,45 +163,22 @@
   background: rgba(30, 30, 30, 0.1);
 }
 
-/* CTA */
-.cta {
+/* Login */
+.login {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0.625rem 1.25rem;
-  border: 1px solid rgba(178, 153, 130, 0.3);
+  padding: 0.625rem 1.5rem;
+  border: 1px solid var(--crown-gold);
   border-radius: 50px;
   font-family: var(--font-display);
   font-size: 0.65rem;
-  font-weight: 400;
+  font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(178, 153, 130, 0.9);
+  color: var(--carbon-deep);
+  background: var(--crown-gold);
   transition: all 0.4s var(--ease-luxury);
-  position: relative;
-  overflow: hidden;
-  background: transparent;
-}
-
-.cta::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: rgba(178, 153, 130, 0.9);
-  transition: left 0.4s var(--ease-luxury);
-  z-index: -1;
-}
-
-.nav.scrolled .cta:hover {
-  color: #0a0a0a;
-  border-color: rgba(178, 153, 130, 0.9);
-}
-
-.nav.scrolled .cta:hover::before {
-  left: 0;
 }
 
 /* Hamburger Menu Button */
@@ -237,15 +191,11 @@
   width: 44px;
   height: 44px;
   background: transparent;
-  border: 1px solid var(--crown-gold-muted);
-  border-radius: 12px;
+  border: none;
+  padding: 0;
   cursor: pointer;
   transition: all 0.3s ease;
   z-index: 1001;
-}
-
-.hamburger:hover {
-  border-color: var(--crown-gold);
 }
 
 .hamburgerLine {
@@ -331,7 +281,7 @@
   color: var(--crown-gold);
 }
 
-.drawerCta {
+.drawerLogin {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -341,16 +291,12 @@
   border-radius: 50px;
   font-family: var(--font-display);
   font-size: 0.8rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--crown-gold);
-  transition: all 0.4s var(--ease-luxury);
-}
-
-.drawerCta:hover {
-  background: var(--crown-gold);
   color: var(--carbon-deep);
+  background: var(--crown-gold);
+  transition: all 0.4s var(--ease-luxury);
 }
 
 /* Overlay */
@@ -388,7 +334,7 @@
     display: none;
   }
 
-  .cta {
+  .login {
     display: none;
   }
 
@@ -397,8 +343,7 @@
   }
 
   .logo {
-    width: 44px;
-    height: 44px;
+    height: auto;
   }
 
   .logoText {
@@ -406,7 +351,6 @@
   }
 
   .logoIcon {
-    width: 22px;
-    height: 22px;
+    width: 44px;
   }
 }

@@ -7,6 +7,7 @@ export const translations = {
       manifest: 'Manifest',
       exordium: 'Exordium',
       access: 'Zugang',
+      login: 'Anmelden',
       request: 'Anfragen',
     },
 
@@ -246,6 +247,7 @@ export const translations = {
       manifest: 'Manifest',
       exordium: 'Exordium',
       access: 'Access',
+      login: 'Log in',
       request: 'Request',
     },
 

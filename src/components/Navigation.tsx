@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import styles from './Navigation.module.css';
 import { useLanguage } from '../i18n/LanguageContext';
 
+const RESERVE_URL = 'https://reserve.poligamia.eu';
+
 type NavigationMode = 'landing' | 'legal';
 
 interface NavigationProps {
@@ -116,14 +118,11 @@ export default function Navigation({ mode = 'landing' }: NavigationProps) {
               {language === 'de' ? 'EN' : 'DE'}
             </button>
 
-            {/* CTA (Desktop) */}
-            <a
-              href={`${linkPrefix}#request`}
-              onClick={onSectionLinkClick('request')}
-              className={styles.cta}
-            >
-              <span>{t.nav.request}</span>
+            {/* Login (Desktop) */}
+            <a href={RESERVE_URL} className={styles.login}>
+              {t.nav.login}
             </a>
+
           </div>
 
           {/* Hamburger Menu (Mobile) */}
@@ -170,12 +169,8 @@ export default function Navigation({ mode = 'landing' }: NavigationProps) {
           >
             {language === 'de' ? 'English' : 'Deutsch'}
           </button>
-          <a
-            href={`${linkPrefix}#request`}
-            onClick={onSectionLinkClick('request')}
-            className={styles.drawerCta}
-          >
-            {t.nav.request}
+          <a href={RESERVE_URL} className={styles.drawerLogin}>
+            {t.nav.login}
           </a>
         </div>
       </div>

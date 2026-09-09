@@ -6,7 +6,7 @@ import styles from './RequestForm.module.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const RESERVE_URL = 'https://reserve.poligamia.eu';
+const INVITATION_URL = 'https://reserve.poligamia.eu/invitation';
 
 export default function RequestForm() {
   const { language } = useLanguage();
@@ -51,7 +51,7 @@ export default function RequestForm() {
       title: 'Access will be granted.',
       titleHighlight: 'Not sought.',
       subtitle: 'EXORDIUM chooses its wearers. Reservations by invitation only.',
-      cta: 'Redeem invitation',
+      cta: 'Redeem an invitation',
       hint: 'No invitation, no purchase.',
     },
   };
@@ -74,7 +74,7 @@ export default function RequestForm() {
           </p>
 
           <a
-            href={RESERVE_URL}
+            href={INVITATION_URL}
             className={`${styles.reserveButton} teaser-element`}
           >
             {teaserText[language].cta}
