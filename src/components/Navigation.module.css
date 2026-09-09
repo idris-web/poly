@@ -317,8 +317,6 @@
   .nav {
     padding: 1rem 1.5rem;
     box-sizing: border-box;
-    transform: translateZ(0);
-    will-change: transform;
   }
 
   .nav.scrolled {
