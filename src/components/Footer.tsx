@@ -41,6 +41,8 @@ export default function Footer() {
       socialTitle: 'Social',
       imprint: 'Impressum',
       privacy: 'Datenschutz',
+      legalDocuments: 'Rechtliche Dokumente',
+      legalGuarantee: 'Gesetzliche Gewährleistung',
       copyright: `© ${currentYear} POLIGAMIA. Alle Rechte vorbehalten.`,
     },
     en: {
@@ -52,9 +54,15 @@ export default function Footer() {
       socialTitle: 'Social',
       imprint: 'Imprint',
       privacy: 'Privacy',
+      legalDocuments: 'Legal documents',
+      legalGuarantee: 'Legal guarantee',
       copyright: `© ${currentYear} POLIGAMIA. All rights reserved.`,
     },
   };
+
+  // The full legal library lives on the Reserve. It defaults a visitor to English,
+  // so the language they are reading here is passed along.
+  const legalLibraryUrl = `https://reserve.poligamia.eu/rechtliches?lang=${language}`;
 
   return (
     <footer className={styles.footer}>
@@ -120,6 +128,8 @@ export default function Footer() {
           <div className={styles.legalLinks}>
             <a href="/impressum" className={styles.legalLink}>{footerText[language].imprint}</a>
             <a href="/datenschutz" className={styles.legalLink}>{footerText[language].privacy}</a>
+            <a href={legalLibraryUrl} className={styles.legalLink}>{footerText[language].legalDocuments}</a>
+            <a href={`${legalLibraryUrl}#eu-guarantee-notice`} className={styles.legalLink}>{footerText[language].legalGuarantee}</a>
           </div>
         </div>
       </div>
