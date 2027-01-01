@@ -354,6 +354,37 @@
   }
 }
 
+/* Portrait tablets: portrait picture, text above the bottle */
+@media (min-width: 769px) and (max-width: 1024px) and (orientation: portrait) {
+  .heroBgImage {
+    object-position: center bottom;
+  }
+
+  .heroContent {
+    padding: 6.5rem 3rem 3rem;
+    justify-content: flex-start;
+    align-items: center;
+  }
+
+  .heroText {
+    margin-top: 0;
+    padding-bottom: 2.25rem;
+  }
+}
+
+/* Landscape tablets and small laptops: keep the panel clear of the bottle */
+@media (min-width: 769px) and (max-width: 1300px) and (orientation: landscape) {
+  .heroText {
+    max-width: 42vw;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) and (orientation: landscape) {
+  .heroText {
+    align-self: flex-start;
+  }
+}
+
 @media (max-width: 768px) {
   .hero {
     min-height: 100svh;
@@ -361,11 +392,11 @@
   }
 
   .heroBgImage {
-    object-position: center center;
+    object-position: center bottom;
   }
 
   .heroContent {
-    padding: 10px 1.5rem 2.5rem;
+    padding: 54px 1.5rem 2.5rem;
     justify-content: flex-start;
     align-items: flex-start;
   }
@@ -387,7 +418,7 @@
   .heroHeadline {
     text-align: center;
     color: #000;
-    margin-bottom: 1.1rem;
+    margin-bottom: 0.25rem;
   }
 
   .heroLogo {
@@ -460,5 +491,18 @@
 
   .scrollIndicator {
     display: none;
+  }
+}
+
+/* Short phones: tighter text block so the cap stays visible */
+@media (max-width: 768px) and (max-height: 700px) {
+  .heroSubtitle {
+    font-size: 0.85rem;
+    line-height: 1.4;
+    margin-bottom: 0.8rem;
+  }
+
+  .heroButtons button {
+    height: 46px;
   }
 }

@@ -51,7 +51,7 @@ export default function Hero() {
       {/* Background Image */}
       <div className={styles.heroBg}>
         <picture>
-          <source media="(max-width: 768px)" srcSet="/poligamia-hero-mobile-20270101.webp" />
+          <source media="(max-width: 768px), (max-width: 1024px) and (orientation: portrait)" srcSet="/poligamia-hero-mobile-20270101.webp" />
           <img
             src="/poligamia-hero-background-20270101.webp"
             alt="Warm amber atmosphere capturing the POLIGAMIA fragrance moment"

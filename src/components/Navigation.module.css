@@ -4,50 +4,24 @@
   left: 0;
   right: 0;
   z-index: 1000;
-  padding: 1.5rem 2rem;
-  transition: all 0.5s var(--ease-luxury);
-  border-bottom: 1px solid transparent;
+  padding: 1rem 2rem;
+  transition: padding 0.5s var(--ease-luxury), background-color 0.3s ease;
+  /* Frosted glass, visible from the very top of the page */
+  background: rgba(14, 12, 10, 0.6);
+  backdrop-filter: blur(20px) saturate(160%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-/* Initial state - light background (hero) */
-.nav:not(.scrolled) .logoIcon {
-  filter: brightness(0) saturate(100%);
-}
-
-.nav:not(.scrolled) .link {
-  color: rgba(30, 30, 30, 0.7);
-}
-
-.nav:not(.scrolled) .link:hover {
-  color: var(--carbon);
-}
-
-.nav:not(.scrolled) .hamburgerLine {
-  background: var(--carbon);
+/* Safari before 18 only knows the prefixed property. It sits in its own block
+   because the CSS minifier merges the pair and keeps only one of the two. */
+@supports not (backdrop-filter: blur(1px)) {
+  .nav {
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+  }
 }
 
 .nav.scrolled {
-  padding: 0.875rem 2rem;
-  background: rgba(8, 8, 8, 0.78);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow:
-    0 8px 32px rgba(0, 0, 0, 0.24),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
-}
-
-/* Hide navigation completely when in hero section */
-.nav.inHero {
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(-20px);
-}
-
-.nav.inHero.menuOpen {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateY(0);
+  padding: 0.75rem 2rem;
 }
 
 .container {
@@ -103,7 +77,7 @@
   font-weight: 400;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.85);
   transition: all 0.4s var(--ease-luxury);
   position: relative;
 }
@@ -121,7 +95,7 @@
 }
 
 .link:hover {
-  color: rgba(255, 255, 255, 0.9);
+  color: #fff;
 }
 
 .link:hover::after {
@@ -134,33 +108,23 @@
   align-items: center;
   justify-content: center;
   padding: 0.625rem 1.25rem;
-  border: 1px solid rgba(178, 153, 130, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 50px;
   font-family: var(--font-display);
   font-size: 0.65rem;
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(178, 153, 130, 0.9);
+  color: rgba(255, 255, 255, 0.85);
   background: transparent;
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
 .langSwitch:hover {
-  border-color: var(--crown-gold);
-  color: var(--crown-gold);
-  background: rgba(178, 153, 130, 0.1);
-}
-
-.nav:not(.scrolled) .langSwitch {
-  border-color: rgba(30, 30, 30, 0.3);
-  color: var(--carbon);
-}
-
-.nav:not(.scrolled) .langSwitch:hover {
-  border-color: var(--carbon);
-  background: rgba(30, 30, 30, 0.1);
+  border-color: #fff;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
 }
 
 /* Login */
@@ -202,7 +166,7 @@
   display: block;
   width: 18px;
   height: 1px;
-  background: var(--crown-gold);
+  background: #fff;
   transition: all 0.3s ease;
 }
 
@@ -314,14 +278,10 @@
 }
 
 @media (max-width: 768px) {
-  .nav {
-    padding: 1rem 1.5rem;
-    box-sizing: border-box;
-  }
-
+  .nav,
   .nav.scrolled {
-    padding: 1rem 1.5rem;
-    border-bottom: 1px solid rgba(178, 153, 130, 0.08);
+    padding: 0.5rem 1.5rem;
+    box-sizing: border-box;
   }
 
   .links {

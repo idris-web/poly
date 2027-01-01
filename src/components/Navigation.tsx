@@ -14,24 +14,16 @@ export default function Navigation({ mode = 'landing' }: NavigationProps) {
   const { language, setLanguage, t } = useLanguage();
   const isLegal = mode === 'legal';
   const [scrolled, setScrolled] = useState(isLegal);
-  const [inHero, setInHero] = useState(!isLegal);
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     if (isLegal) {
       setScrolled(true);
-      setInHero(false);
       return;
     }
     const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      const heroHeight = window.innerHeight * 0.8; // 80% of viewport height
-
-      // Check if we're in the hero section
-      setInHero(currentScrollY < heroHeight);
-
-      // Background change
-      setScrolled(currentScrollY > 50);
+      // The bar gets slightly slimmer once the page has moved
+      setScrolled(window.scrollY > 50);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -76,7 +68,7 @@ export default function Navigation({ mode = 'landing' }: NavigationProps) {
       <nav
         className={`${styles.nav} ${scrolled ? styles.scrolled : ''} ${
           menuOpen ? styles.menuOpen : ''
-        } ${inHero ? styles.inHero : ''}`}
+        }`}
       >
         <div className={styles.container}>
           {/* Logo */}
