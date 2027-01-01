@@ -42,6 +42,22 @@ export default function Navigation({ mode = 'landing' }: NavigationProps) {
     };
   }, [menuOpen]);
 
+  // Close the menu with Escape, or when the screen turns wide (phone rotated)
+  useEffect(() => {
+    if (!menuOpen) return;
+    const wide = window.matchMedia('(min-width: 769px)');
+    const close = () => setMenuOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') close();
+    };
+    window.addEventListener('keydown', onKey);
+    wide.addEventListener('change', close);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      wide.removeEventListener('change', close);
+    };
+  }, [menuOpen]);
+
   const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
     setMenuOpen(false);
@@ -72,7 +88,7 @@ export default function Navigation({ mode = 'landing' }: NavigationProps) {
       >
         <div className={styles.container}>
           {/* Logo */}
-          <a href={logoHref} className={styles.logo}>
+          <a href={logoHref} onClick={() => setMenuOpen(false)} className={styles.logo}>
             <img src="/poligamia-logo-icon.svg" alt="Poligamia" className={styles.logoIcon} />
           </a>
 
@@ -123,6 +139,7 @@ export default function Navigation({ mode = 'landing' }: NavigationProps) {
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
           >
             <span className={styles.hamburgerLine} />
             <span className={styles.hamburgerLine} />
@@ -131,8 +148,8 @@ export default function Navigation({ mode = 'landing' }: NavigationProps) {
         </div>
       </nav>
 
-      {/* Mobile Drawer */}
-      <div className={`${styles.drawer} ${menuOpen ? styles.drawerOpen : ''}`}>
+      {/* Mobile menu: full screen, same frosted glass as the bar */}
+      <div id="mobile-menu" className={`${styles.drawer} ${menuOpen ? styles.drawerOpen : ''}`}>
         <div className={styles.drawerContent}>
           <a
             href={`${linkPrefix}#manifest`}
@@ -155,26 +172,29 @@ export default function Navigation({ mode = 'landing' }: NavigationProps) {
           >
             {t.nav.access}
           </a>
-          <button
-            className={styles.drawerLangSwitch}
-            onClick={() => setLanguage(language === 'de' ? 'en' : 'de')}
-          >
-            {language === 'de' ? 'English' : 'Deutsch'}
-          </button>
-          <a href={RESERVE_URL} className={styles.drawerLogin}>
-            {t.nav.login}
-          </a>
+          <div className={styles.drawerFooter}>
+            <a href={RESERVE_URL} className={styles.drawerLogin}>
+              {t.nav.login}
+            </a>
+            <div className={styles.drawerLang}>
+              <button
+                className={styles.drawerLangSwitch}
+                onClick={() => setLanguage('de')}
+                aria-pressed={language === 'de'}
+              >
+                Deutsch
+              </button>
+              <button
+                className={styles.drawerLangSwitch}
+                onClick={() => setLanguage('en')}
+                aria-pressed={language === 'en'}
+              >
+                English
+              </button>
+            </div>
+          </div>
         </div>
       </div>
-
-      {/* Overlay */}
-      {menuOpen && (
-        <div
-          className={styles.overlay}
-          onClick={() => setMenuOpen(false)}
-          aria-hidden="true"
-        />
-      )}
     </>
   );
 }
