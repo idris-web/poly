@@ -51,9 +51,9 @@ export default function Hero() {
       {/* Background Image */}
       <div className={styles.heroBg}>
         <picture>
-          <source media="(max-width: 768px)" srcSet="/poligamia-hero-mobile.webp" />
+          <source media="(max-width: 768px)" srcSet="/poligamia-hero-mobile-20270101.webp" />
           <img
-            src="/poligamia-hero-background.webp"
+            src="/poligamia-hero-background-20270101.webp"
             alt="Warm amber atmosphere capturing the POLIGAMIA fragrance moment"
             decoding="async"
             fetchPriority="high"
