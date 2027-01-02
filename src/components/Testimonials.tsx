@@ -15,7 +15,7 @@ interface Testimonial {
 
 const testimonials: Testimonial[] = [
   {
-    quote: 'Dieser Duft vermittelt Sicherheit, Seriösität und maskuline Stärke! Er ist Herb gleichzeitig umgibt er die Umgebung von einer wohlen süßen Aura. Not for everyone!',
+    quote: 'Dieser Duft vermittelt Sicherheit, Seriösität und maskuline Stärke! Er ist Herb gleichzeitig umgibt er die Umgebung von einer wohlen süßen Aura.',
     author: 'Elvis Z.',
     title: 'Physiotherapeut aus Nürnberg',
     rating: 5,
@@ -69,7 +69,7 @@ const testimonials: Testimonial[] = [
     rating: 5,
   },
   {
-    quote: 'Die Verarbeitung der Verpackung, der Flasche sowie der goldenen Karte ist einzigartig und absolut überragend. Man merkt sofort, dass hier viel Wert auf Details und Qualität gelegt wurde. Der Duft ist kraftvoll, aber keinesfalls aufdringlich und strahlt Stärke, Eleganz und Selbstbewusstsein aus. Wie der Slogan bereits sagt dieses Parfüm ist wirklich not for Everybody',
+    quote: 'Die Verarbeitung der Verpackung, der Flasche sowie der goldenen Karte ist einzigartig und absolut überragend. Man merkt sofort, dass hier viel Wert auf Details und Qualität gelegt wurde. Der Duft ist kraftvoll, aber keinesfalls aufdringlich und strahlt Stärke, Eleganz und Selbstbewusstsein aus.',
     author: 'Adrian D.',
     title: 'Management in Logistik',
     rating: 5,

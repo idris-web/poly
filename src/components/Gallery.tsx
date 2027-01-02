@@ -10,7 +10,7 @@ const galleryImageSources = [
   '/poligamia-product-mockup-02.webp',
   '/poligamia-product-mockup-06.webp',
   '/poligamia-product-shot-01.webp',
-  '/poligamia-product-detail-02.webp',
+  '/poligamia-product-detail-02-20270102.webp',
   '/poligamia-product-shot-03.webp',
   '/poligamia-product-detail-03.webp',
   '/poligamia-product-shot-05.webp',

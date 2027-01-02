@@ -112,11 +112,11 @@ export default function Footer() {
         >
           <div ref={brandTextRef} className={styles.bigBrandText}>
             {/* Base layer - subtle */}
-            <img src="/poligamia-logo-wordmark.svg" alt="POLIGAMIA" className={styles.logoBase} />
+            <img src="/poligamia-logo-wordmark-20270102.svg" alt="POLIGAMIA" className={styles.logoBase} />
             {/* Spotlight layer */}
-            <img src="/poligamia-logo-wordmark.svg" alt="" className={styles.logoSpotlight} aria-hidden="true" />
+            <img src="/poligamia-logo-wordmark-20270102.svg" alt="" className={styles.logoSpotlight} aria-hidden="true" />
             {/* Glow layer */}
-            <img src="/poligamia-logo-wordmark.svg" alt="" className={styles.logoGlow} aria-hidden="true" />
+            <img src="/poligamia-logo-wordmark-20270102.svg" alt="" className={styles.logoGlow} aria-hidden="true" />
           </div>
         </div>
 

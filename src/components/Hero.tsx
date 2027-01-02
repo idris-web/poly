@@ -70,12 +70,12 @@ export default function Hero() {
       <div className={styles.heroContent}>
         {/* Left Side - Text */}
         <div className={styles.heroText}>
-          <h1 className="sr-only">POLIGAMIA – Not for Everybody</h1>
+          <h1 className="sr-only">POLIGAMIA – Nur für die Auserwählten</h1>
           <div className={`${styles.heroHeadline} hero-headline`}>
             <div className={styles.logoWrapper}>
               <img
-                src="/poligamia-logo-full.svg"
-                alt="POLIGAMIA - Not for everybody"
+                src="/poligamia-logo-full-20270102.svg"
+                alt="POLIGAMIA"
                 className={styles.heroLogo}
               />
             </div>

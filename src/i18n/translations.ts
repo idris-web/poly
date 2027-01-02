@@ -13,7 +13,7 @@ export const translations = {
 
     // Hero
     hero: {
-      tagline: 'Not for Everybody',
+      tagline: 'Nur für die Auserwählten!',
       cta: 'Kollektion entdecken',
       description:
         'POLIGAMIA ist mehr als eine Parfümmarke. Es ist ein Manifest. Eine Einladung, Grenzen zu überschreiten und Identität neu zu definieren. Für jene, die nicht dazugehören wollen, sondern herausstechen.',
@@ -172,7 +172,7 @@ export const translations = {
         },
         {
           quote:
-            'Die Verarbeitung der Verpackung, der Flasche sowie der goldenen Karte ist einzigartig und absolut überragend. Man merkt sofort, dass hier viel Wert auf Details und Qualität gelegt wurde. Der Duft selbst ist genau das Richtige für jeden erfolgreichen Mann, perfekt aufeinander abgestimmt, kraftvoll, aber keinesfalls aufdringlich. Er strahlt Stärke, Eleganz und Selbstbewusstsein aus, ohne zu dominieren. Wie der Slogan bereits sagt – dieses Parfüm ist wirklich Not for Everybody.',
+            'Die Verarbeitung der Verpackung, der Flasche sowie der goldenen Karte ist einzigartig und absolut überragend. Man merkt sofort, dass hier viel Wert auf Details und Qualität gelegt wurde. Der Duft selbst ist genau das Richtige für jeden erfolgreichen Mann, perfekt aufeinander abgestimmt, kraftvoll, aber keinesfalls aufdringlich. Er strahlt Stärke, Eleganz und Selbstbewusstsein aus, ohne zu dominieren.',
           author: 'Adrian D.',
           role: 'Management in Logistik',
         },
@@ -217,7 +217,7 @@ export const translations = {
 
     // Footer
     footer: {
-      tagline: 'Not for Everybody',
+      tagline: 'Nur für die Auserwählten!',
       description:
         'Exklusive Düfte für jene, die sich nicht anpassen – sondern auffallen.',
       links: {
@@ -253,7 +253,7 @@ export const translations = {
 
     // Hero
     hero: {
-      tagline: 'Not for Everybody',
+      tagline: 'Only for the chosen ones!',
       cta: 'Discover Collection',
       description:
         "POLIGAMIA is more than a perfume brand. It's a manifesto. An invitation to cross boundaries and redefine identity. For those who don't want to belong, but stand out.",
@@ -412,7 +412,7 @@ export const translations = {
         },
         {
           quote:
-            'The craftsmanship of the packaging, the bottle, and the golden card is outstanding. You immediately notice the attention to detail and quality. The fragrance itself is perfect for a successful man: well-balanced, powerful but never overpowering. It radiates strength, elegance, and confidence without dominating. As the slogan says – this perfume is truly not for Everybody.',
+            'The craftsmanship of the packaging, the bottle, and the golden card is outstanding. You immediately notice the attention to detail and quality. The fragrance itself is perfect for a successful man: well-balanced, powerful but never overpowering. It radiates strength, elegance, and confidence without dominating.',
           author: 'Adrian D.',
           role: 'Logistics Management',
         },
@@ -456,7 +456,7 @@ export const translations = {
 
     // Footer
     footer: {
-      tagline: 'Not for Everybody',
+      tagline: 'Only for the chosen ones!',
       description:
         "Exclusive fragrances for those who don't adapt – but stand out.",
       links: {
